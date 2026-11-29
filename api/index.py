@@ -79,9 +79,15 @@ def predict(student: StudentInput) -> dict:
             "recommendation": " ".join(suggestions), "model": artifact["model_name"], "notice": notice}
 
 
+PUBLIC_DIR = ROOT / "public"
+
+
 @app.get("/", include_in_schema=False)
 def homepage():
-    return FileResponse(ROOT / "public" / "index.html")
+    return FileResponse(PUBLIC_DIR / "index.html")
 
 
-app.mount("/", StaticFiles(directory=ROOT / "public", html=True), name="public")
+# Vercel builds the static directory as a separate deployment output; local
+# Uvicorn serves it directly from this FastAPI app.
+if PUBLIC_DIR.is_dir():
+    app.mount("/", StaticFiles(directory=PUBLIC_DIR, html=True), name="public")
