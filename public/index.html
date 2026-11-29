@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f8f7"><meta name="description" content="Explore how daily routines and social media habits relate to a wellbeing score in an educational demo.">
+  <title>Daywell — Student wellbeing snapshot</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">d</span>daywell</a><span class="top-note">A thoughtful check-in for student routines</span><span class="privacy-pill"><i></i>Private by design</span></header>
+  <main class="layout">
+    <section class="intro"><div class="eyebrow"><span></span> STUDENT WELLBEING SNAPSHOT</div><h1>Small habits shape<br>how your days <em>feel.</em></h1><p class="lead">Explore how your daily rhythms and social media habits relate to a wellbeing score. Use this as a conversation starter, not a label.</p>
+      <div class="trust-row"><span>01 <b>Share a few routines</b></span><span>02 <b>See a simple estimate</b></span></div>
+      <aside class="note"><span class="note-icon">✳</span><div><b>A gentle note</b><p>This demo is not a mental health screening or diagnosis. Your answers are sent only to calculate this result; they are not saved by this app.</p></div></aside>
+    </section>
+    <section class="form-card" aria-labelledby="form-title"><div class="card-head"><div><span class="step">YOUR SNAPSHOT · ABOUT 2 MIN</span><h2 id="form-title">Tell us about your routine</h2></div><span class="sparkle">✳</span></div>
+      <form id="predict-form">
+        <fieldset><legend><span class="legend-icon">01</span> A little about you</legend><div class="grid">
+          <label>Age <input name="age" type="number" min="13" max="60" value="20" required></label>
+          <label>Gender <select name="gender"><option>Female</option><option>Male</option><option>Non-binary / Other</option></select></label>
+          <label>Country <input name="country" type="text" value="India" minlength="2" maxlength="80" required></label>
+          <label>Academic level <select name="academic_level"><option>High School</option><option selected>Undergraduate</option><option>Graduate</option></select></label>
+        </div></fieldset>
+        <fieldset><legend><span class="legend-icon">02</span> Your social media rhythm</legend><div class="grid">
+          <label>Most-used platform <select name="most_used_platform"><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>Twitter/X</option><option>Facebook</option><option>LinkedIn</option><option>Snapchat</option></select></label>
+          <label>Usual reason <select name="purpose_of_use"><option>Entertainment</option><option>Education</option><option>Networking</option><option>News</option></select></label>
+          <label class="range-label">Daily use <span class="range-value"><output id="usage-out">3.5</output> <small>hrs</small></span><input name="avg_daily_usage_hours" type="range" min="0" max="12" step="0.1" value="3.5" data-output="usage-out"></label>
+          <label class="range-label">Daily phone unlocks <span class="range-value"><output id="unlocks-out">80</output></span><input name="daily_unlocks" type="range" min="0" max="350" step="1" value="80" data-output="unlocks-out"></label>
+        </div></fieldset>
+        <fieldset><legend><span class="legend-icon">03</span> Your everyday balance</legend><div class="grid">
+          <label class="range-label">Study time <span class="range-value"><output id="study-out">4</output> <small>hrs</small></span><input name="study_hours" type="range" min="0" max="14" step="0.1" value="4" data-output="study-out"></label>
+          <label class="range-label">Physical activity <span class="range-value"><output id="activity-out">1</output> <small>hrs</small></span><input name="physical_activity_hours" type="range" min="0" max="8" step="0.1" value="1" data-output="activity-out"></label>
+          <label class="range-label">Sleep per night <span class="range-value"><output id="sleep-out">7.5</output> <small>hrs</small></span><input name="sleep_hours_per_night" type="range" min="0" max="12" step="0.1" value="7.5" data-output="sleep-out"></label>
+          <label>Current stress level <select name="stress_level"><option>Low</option><option selected>Medium</option><option>High</option><option>Very High</option></select></label>
+        </div></fieldset>
+        <div id="error" class="error" role="alert" hidden></div><div class="actions"><button type="button" id="sample" class="sample-btn">Fill sample student</button><button type="submit" id="submit"><span>See my snapshot</span><span class="arrow">↗</span></button></div>
+      </form>
+      <section id="result" class="result" aria-live="polite" hidden><div class="result-top"><div><span class="step">YOUR WELLBEING SNAPSHOT</span><h2 id="result-status"></h2></div><div class="score"><strong id="score">--</strong><span>out of 100</span></div></div><div class="meter"><span id="meter-fill"></span></div><p id="recommendation"></p><small id="notice"></small></section>
+    </section>
+  </main>
+  <footer><span>daywell · A student project in applied machine learning</span><span>Designed to inform reflection, not replace support.</span></footer>
+  <script src="/script.js" defer></script>
+</body></html>

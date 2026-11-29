@@ -1,0 +1,29 @@
+{
+  "data_source": "synthetic_demo",
+  "n_rows": 5000,
+  "cleaning": {
+    "rows_before": 5000,
+    "duplicate_rows_removed": 0,
+    "negative_activity_values_fixed": 1,
+    "rows_after": 5000
+  },
+  "selected_model": "GradientBoostingRegressor",
+  "metrics": {
+    "LinearRegression": {
+      "r2": 0.6222040941820524,
+      "mae": 5.951011523437499,
+      "rmse": 7.469594550799531
+    },
+    "RandomForestRegressor": {
+      "r2": 0.6133351267787563,
+      "mae": 6.021415617362576,
+      "rmse": 7.556762367669181
+    },
+    "GradientBoostingRegressor": {
+      "r2": 0.6268138021661516,
+      "mae": 5.94234983219266,
+      "rmse": 7.423884250572904
+    }
+  },
+  "target_scale": "0-100 synthetic wellbeing score; not a clinical measure"
+}
